@@ -341,7 +341,11 @@ article:hover .media img.contain { transform: none; }
 .d-final { display: grid; gap: var(--s4); }
 #discovery .d-final-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #discovery .d-final-grid .d-open { aspect-ratio: 1 / 1; padding: var(--s3); }
-@media (max-width: 900px) { #discovery .d-final-grid { grid-template-columns: 1fr; } }
+#discovery .d-assembled { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#discovery .d-assembled .d-open { aspect-ratio: auto; height: 440px; padding: 0; background: #ffffff; }
+#discovery .d-assembled .d-open img { object-fit: contain; }
+@media (max-width: 900px) { #discovery .d-assembled .d-open { height: auto; } #discovery .d-assembled .d-open img { height: auto; } }
+@media (max-width: 900px) { #discovery .d-final-grid, #discovery .d-assembled { grid-template-columns: 1fr; } }
 
 /* resume */
 .resume { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); justify-items: start; }
@@ -874,6 +878,16 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
         "src": "images/final-3d-back.png",
         "caption": "3D view of the back, with the USB-C connector, 555 timer (U1), and resistors."
       }
+    ],
+    "assembledFigures": [
+      {
+        "src": "images/assembled-back.jpg",
+        "caption": "Assembled back of the board: USB-C connector, 555 timer (U1), resistors, and capacitors."
+      },
+      {
+        "src": "images/assembled-leds.jpg",
+        "caption": "Assembled LED side, with all six LEDs soldered by hand."
+      }
     ]
   },
   "education": {
@@ -1370,7 +1384,8 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     var head = h("div", { "class": "d-head" }, [h("div", { "class": "d-kicker", text: "ECE 1100 Discovery Project" }), h("h2", { id: "discovery-title", "class": "d-title", text: d.title }), h("p", { "class": "d-intro", text: d.intro })]);
     var top = h("div", { "class": "d-lead" }, [video, h("div", { "class": "d-col" }, [block(secs[0]), block(secs[1])])]);
     var figs = h("div", { "class": "d-figs" }, d.figures.map(function (f) { return fig(f); }));
-    var final = (d.finalFigures || []).length ? h("div", { "class": "d-final" }, [h("h3", { "class": "d-h", text: d.finalHeading || "Final Design" }), h("div", { "class": "d-figs d-final-grid" }, d.finalFigures.map(function (f) { return fig(f); }))]) : null;
+    var final = (d.finalFigures || []).length ? h("div", { "class": "d-final" }, [h("h3", { "class": "d-h", text: d.finalHeading || "Final Design" }), h("div", { "class": "d-figs d-final-grid" }, d.finalFigures.map(function (f) { return fig(f); })),
+      (d.assembledFigures || []).length ? h("div", { "class": "d-figs d-assembled" }, d.assembledFigures.map(function (f) { return fig(f, "d-photo"); })) : null]) : null;
     var build = (d.buildFigures || []).length ? h("div", { "class": "d-figs d-build" }, d.buildFigures.map(function (f) { return fig(f, f.cls); })) : null;
     var mid = h("div", { "class": "d-split" }, [h("div", { "class": "d-col" }, [block(secs[2])]), fig(d.boardPhoto, "d-board")]);
     var bottom = h("div", { "class": "d-two" }, [block(secs[3]), block(secs[4])]);
