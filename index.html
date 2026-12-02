@@ -515,12 +515,12 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       ]
     },
     {
-      "title": "RTML Safety Light PCB",
+      "title": "Ready to Move Light (RTML) PCB",
       "org": "HyTech Racing, Low Voltage team · ECE 1100 Discovery Project",
       "status": "past",
       "category": "PCB Design",
       "period": "Fall 2026",
-      "summary": "A HyTech training project: a small version of the car's safety light, built as a keychain board. It runs off USB-C and uses a 555 timer to blink an LED.",
+      "summary": "A HyTech training project: a small version of the car's Ready to Move Light (RTML), built as a keychain board. It runs off USB-C and uses a 555 timer to blink an LED.",
       "spec": "f ≈ 3.06 Hz · 555 astable · USB-C 5 V · 6 LEDs",
       "tags": [
         "Altium schematic and PCB design",
@@ -780,7 +780,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     }
   ],
   "discovery": {
-    "title": "Discovery Project: Safety Light Keychain PCB",
+    "title": "Discovery Project: Ready to Move Light Keychain PCB",
     "intro": "My ECE 1100 Discovery Project: a USB-C powered PCB that blinks six LEDs using a 555 timer. I designed it in Altium, soldered it by hand, and tested it.",
     "video": {
       "src": "videos/safety-light-blinking.mp4",
@@ -791,7 +791,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       {
         "heading": "The Idea",
         "paragraphs": [
-          "When I joined HyTech Racing's Low Voltage team, every new member had to design a small training board. Ours was a keychain version of the safety light on the race car. It plugs into USB-C and uses a 555 timer to blink red LEDs.",
+          "When I joined HyTech Racing's Low Voltage team, every new member had to design a small training board. Ours was a keychain version of the Ready to Move Light (RTML) on the race car. It plugs into USB-C and uses a 555 timer to blink red LEDs.",
           "I used this board for my Discovery Project because I had never designed a PCB before. I wanted to learn the whole process, from the schematic to a board that actually works. It was also small enough to finish in one semester."
         ]
       },
@@ -1067,7 +1067,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       var pulse = scroll.querySelector(".pulse"); if (pulse) pulse.remove();
     }
     return h("figure", { "class": "circuit circuit-fig" }, [
-      h("div", { "class": "circuit-title", text: "Inside the RTML safety light" }),
+      h("div", { "class": "circuit-title", text: "Inside the Ready to Move Light" }),
       scroll,
       h("figcaption", { text: "Simplified from my Altium schematic: the 555 charges and discharges C through R1 and R2, switching its output to blink six LEDs at about 3 Hz." })
     ]);
