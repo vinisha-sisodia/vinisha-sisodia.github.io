@@ -791,22 +791,22 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       {
         "heading": "The Idea",
         "paragraphs": [
-          "For my Discovery Project, I wanted to design a PCB from start to finish: schematic, layout, fabrication, soldering, and testing. HyTech Racing's Low Voltage team assigns new members a training board that covers all of these steps. The board is a keychain version of the safety light on our electric race car. It runs on USB-C power and uses a 555 timer to blink red LEDs.",
-          "I chose this project because I could finish it in one semester, and it uses the same software and design rules as the boards on the car."
+          "When I joined HyTech Racing's Low Voltage team, every new member had to design a small training board. Ours was a keychain version of the safety light on the race car. It plugs into USB-C and uses a 555 timer to blink red LEDs.",
+          "I used this board for my Discovery Project because I had never designed a PCB before. I wanted to learn the whole process, from the schematic to a board that actually works. It was also small enough to finish in one semester."
         ]
       },
       {
         "heading": "The Process",
         "paragraphs": [
-          "I started by learning how the 555 timer works. Two comparators inside the chip monitor the voltage on a timing capacitor and set or reset a flip-flop, which turns the output on and off. In astable mode, the capacitor charges through R1 and R2 and discharges through R2, so these three parts set the blink rate. I used R1 = 30 kΩ, R2 = 220 kΩ, and C = 1 µF, which gives a frequency of about 3.06 Hz and a 53% duty cycle.",
-          "Next, I drew the schematic in Altium Designer. The team library did not have an LM555, so I made the schematic symbol and PCB footprint from the datasheet and followed HyTech's style guide. The footprint pads had to match the datasheet's land pattern so the chip would solder correctly. The board gets 5 V from a USB-C connector with a 5.1 kΩ resistor on each CC pin, which tells the charger to supply power. The 555 output drives six LEDs in parallel through a 56 Ω resistor. After I finished the layout, I ordered the boards and soldered all of the parts by hand."
+          "First I had to understand how a 555 timer works. The chip has two comparators that watch the voltage on a capacitor. When the voltage gets high or low enough, they flip a switch inside the chip that turns the output on or off. The capacitor charges through R1 and R2 and discharges through R2, so those parts decide how fast the LEDs blink. I picked R1 = 30 kΩ, R2 = 220 kΩ, and C = 1 µF. I calculated about 3.06 Hz with a 53% duty cycle.",
+          "Then I made the schematic in Altium Designer. The team library did not have the LM555, so I made the symbol and footprint myself using the datasheet and the HyTech style guide. The pads on the footprint had to match the datasheet's land pattern, or the chip would not solder down right. Power comes from a USB-C port. Each CC pin has a 5.1 kΩ resistor so the charger knows to send 5 V. The 555 output runs six LEDs through a 56 Ω resistor. After the layout was done, we ordered the boards and I soldered everything by hand."
         ]
       },
       {
         "heading": "Successes and Failures",
         "paragraphs": [
-          "Two parts of the project were difficult. First, the board had to pass Altium's design rule check, which flags traces that are too close to other traces or pads. The board is small, so I rerouted traces several times to meet the clearance rules.",
-          "Second, the USB-C connector has closely spaced pins, and my first soldering attempts left many solder bridges between them. A bridge shorts two pins together, so the board would not work until I removed all of them. After several rounds of rework, the board powered on and the LEDs blinked. I used an oscilloscope to check that the frequency and duty cycle matched my calculations."
+          "The design rule check in Altium was harder than I expected. It flags traces that are too close to each other or to pads, and since the board is so small, I kept running into clearance errors. I had to reroute traces several times before it passed.",
+          "Soldering the USB-C port was the hardest part. The pins are really close together, and at first I had solder bridges all over them. A bridge connects two pins that should not touch, so the board would not work until I fixed every one. It took a lot of rework, but eventually the board powered on and the LEDs blinked. I checked it on an oscilloscope, and the frequency and duty cycle matched what I calculated."
         ]
       },
       {
@@ -824,7 +824,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       {
         "heading": "Final Thoughts",
         "paragraphs": [
-          "This project took me through the full process of making a PCB, from reading a datasheet to testing the finished board. I learned that small layout and soldering errors can stop a board from working. The project increased my interest in the Electronic Devices thread and in PCB design. Next, I want to design boards for the HyTech car."
+          "Before this project, I had only seen finished boards. Now I have taken one from a datasheet to a working part. I also learned how easy it is for one small layout or soldering mistake to stop a board from working. This project made me more interested in the Electronic Devices thread and in PCB design. Next, I want to work on boards that go on the HyTech car."
         ]
       }
     ],
