@@ -772,7 +772,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
   ],
   "discovery": {
     "title": "Discovery Project: Safety Light Keychain PCB",
-    "intro": "My ECE 1100 Discovery Project: a USB-C powered circuit board that blinks six LEDs with a 555 timer. I took it from schematic to a working board I soldered by hand.",
+    "intro": "My ECE 1100 Discovery Project: a USB-C powered PCB that blinks six LEDs using a 555 timer. I designed it in Altium, soldered it by hand, and tested it.",
     "video": {
       "src": "videos/safety-light-blinking.mp4",
       "poster": "images/safety-light-poster.jpg",
@@ -782,22 +782,22 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       {
         "heading": "The Idea",
         "paragraphs": [
-          "For my Discovery Project, I wanted to go through the full process of building a circuit board: schematic, layout, ordering, soldering, and testing. HyTech Racing's Low Voltage team gives new members a training project that fit that goal exactly. It is a keychain-sized version of the safety light on our electric race car, powered by a USB-C cable, with a 555 timer that blinks a set of red LEDs.",
-          "I chose it because it is small enough to finish in one semester, but it still uses the same tools and design rules the team uses for boards on the real car."
+          "For my Discovery Project, I wanted to design a PCB from start to finish: schematic, layout, fabrication, soldering, and testing. HyTech Racing's Low Voltage team assigns new members a training board that covers all of these steps. The board is a keychain version of the safety light on our electric race car. It runs on USB-C power and uses a 555 timer to blink red LEDs.",
+          "I chose this project because I could finish it in one semester, and it uses the same software and design rules as the boards on the car."
         ]
       },
       {
         "heading": "The Process",
         "paragraphs": [
-          "I started by learning how the 555 timer works. Inside the chip, two comparators watch the voltage on a timing capacitor and set or reset a flip-flop, which switches the output on and off. In astable mode, the capacitor charges through R1 and R2 and discharges through R2, so those values set the blink rate. I chose R1 = 30 kΩ, R2 = 220 kΩ, and C = 1 µF, which gives about 3.06 Hz at a 53% duty cycle.",
-          "Next, I drew the schematic in Altium Designer. The team library did not have this part, so I built my own LM555 schematic symbol and PCB footprint from the datasheet, following HyTech's style guide. The footprint had to match the datasheet's land pattern dimensions exactly, or the chip would not sit on its pads. For power, I used a USB-C connector with a 5.1 kΩ resistor on each CC pin, which tells the charger the board needs 5 V. The 555 output drives six LEDs in parallel through a 56 Ω resistor. After layout, I ordered the board and soldered every part by hand."
+          "I started by learning how the 555 timer works. Two comparators inside the chip monitor the voltage on a timing capacitor and set or reset a flip-flop, which turns the output on and off. In astable mode, the capacitor charges through R1 and R2 and discharges through R2, so these three parts set the blink rate. I used R1 = 30 kΩ, R2 = 220 kΩ, and C = 1 µF, which gives a frequency of about 3.06 Hz and a 53% duty cycle.",
+          "Next, I drew the schematic in Altium Designer. The team library did not have an LM555, so I made the schematic symbol and PCB footprint from the datasheet and followed HyTech's style guide. The footprint pads had to match the datasheet's land pattern so the chip would solder correctly. The board gets 5 V from a USB-C connector with a 5.1 kΩ resistor on each CC pin, which tells the charger to supply power. The 555 output drives six LEDs in parallel through a 56 Ω resistor. After I finished the layout, I ordered the boards and soldered all of the parts by hand."
         ]
       },
       {
         "heading": "Successes and Failures",
         "paragraphs": [
-          "Two steps gave me the most trouble. The first was passing Altium's design rule check. It flags any trace that sits too close to another trace or pad, and on a board this small I had to reroute traces several times to meet the clearance rules.",
-          "The second was soldering the USB-C connector. Its pins are very close together, and my first attempts left a lot of solder bridges between them. A bridge shorts two pins together, so the board could not work until I cleared every one. It took several rounds of rework, but the board now powers on and blinks as designed. I checked the output on an oscilloscope to confirm the frequency and duty cycle matched my calculations."
+          "Two parts of the project were difficult. First, the board had to pass Altium's design rule check, which flags traces that are too close to other traces or pads. The board is small, so I rerouted traces several times to meet the clearance rules.",
+          "Second, the USB-C connector has closely spaced pins, and my first soldering attempts left many solder bridges between them. A bridge shorts two pins together, so the board would not work until I removed all of them. After several rounds of rework, the board powered on and the LEDs blinked. I used an oscilloscope to check that the frequency and duty cycle matched my calculations."
         ]
       },
       {
@@ -815,7 +815,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       {
         "heading": "Final Thoughts",
         "paragraphs": [
-          "This project showed me what it takes to move a design from a screen to a board I can hold, and how small mistakes in layout or soldering decide whether a board works at all. It made me more interested in the Electronic Devices thread and in board-level design. Next, I want to use these skills on boards that go on the HyTech car itself."
+          "This project took me through the full process of making a PCB, from reading a datasheet to testing the finished board. I learned that small layout and soldering errors can stop a board from working. The project increased my interest in the Electronic Devices thread and in PCB design. Next, I want to design boards for the HyTech car."
         ]
       }
     ],
@@ -998,8 +998,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       t("h1", "headline"),
       t("p", "intro", "intro"),
       h("div", { "class": "hero-actions" }, [
-        state.discovery ? h("a", { "class": "btn primary", href: "#discovery", text: "Discovery Project" }) : null,
-        h("a", { "class": "btn" + (state.discovery ? "" : " primary"), href: "#projects", text: "See projects" }),
+        h("a", { "class": "btn primary", href: "#projects", text: "See projects" }),
         state.resume && state.resume.pdf ? h("a", { "class": "btn", href: "#resume", text: "Resume" }) : null,
         h("a", { "class": "btn", href: "#contact", text: "Contact me" })
       ])
