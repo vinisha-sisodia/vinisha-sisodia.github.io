@@ -1381,7 +1381,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     ]);
     var v = video.querySelector("video"); v.muted = true;
     var secs = d.sections;
-    var head = h("div", { "class": "d-head" }, [h("div", { "class": "d-kicker", text: "ECE 1100 Discovery Project" }), h("h2", { id: "discovery-title", "class": "d-title", text: d.title }), h("p", { "class": "d-intro", text: d.intro })]);
+    var head = h("div", { "class": "d-head" }, [h("h2", { id: "discovery-title", "class": "d-title", text: d.title })]);
     var top = h("div", { "class": "d-lead" }, [video, h("div", { "class": "d-col" }, [block(secs[0]), block(secs[1])])]);
     var figs = h("div", { "class": "d-figs" }, d.figures.map(function (f) { return fig(f); }));
     var final = (d.finalFigures || []).length ? h("div", { "class": "d-final" }, [h("h3", { "class": "d-h", text: d.finalHeading || "Final Design" }), h("div", { "class": "d-figs d-final-grid" }, d.finalFigures.map(function (f) { return fig(f); })),
