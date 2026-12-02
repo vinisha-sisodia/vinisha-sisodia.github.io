@@ -312,6 +312,8 @@ article:hover .media img.contain { transform: none; }
 .d-open img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .d-board .d-open { padding: 0; }
 .d-board .d-open img { object-fit: cover; }
+.d-build { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 0.7fr); }
+.d-build .d-open { aspect-ratio: auto; height: 220px; }
 @media (max-width: 900px) { .d-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .d-top, .d-split, .d-two { grid-template-columns: 1fr; } .d-video { position: static; } }
 
@@ -817,7 +819,21 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     "boardPhoto": {
       "src": "images/rtml-board.jpg",
       "caption": "Reworking the solder joints on the board."
-    }
+    },
+    "buildFigures": [
+      {
+        "src": "images/layout-start.jpg",
+        "caption": "Starting the layout: parts placed beside the board outline, with ratsnest lines showing connections still to route."
+      },
+      {
+        "src": "images/layout-3d.jpg",
+        "caption": "The routed board in Altium's 3D view, with the USB-C connector still off the board."
+      },
+      {
+        "src": "images/stencil-boards.jpg",
+        "caption": "Bare boards from the fab and the solder paste stencil used for assembly."
+      }
+    ]
   },
   "education": {
     "school": "Georgia Institute of Technology",
@@ -1312,9 +1328,10 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     var secs = d.sections;
     var top = h("div", { "class": "d-top" }, [h("div", { "class": "d-col" }, [block(secs[0]), block(secs[1])]), video]);
     var figs = h("div", { "class": "d-figs" }, d.figures.map(function (f) { return fig(f); }));
+    var build = (d.buildFigures || []).length ? h("div", { "class": "d-figs d-build" }, d.buildFigures.map(function (f) { return fig(f, f.cls); })) : null;
     var mid = h("div", { "class": "d-split" }, [h("div", { "class": "d-col" }, [block(secs[2])]), fig(d.boardPhoto, "d-board")]);
     var bottom = h("div", { "class": "d-two" }, [block(secs[3]), block(secs[4])]);
-    return section("discovery", [secHead("discovery", d.title, d.intro), top, figs, mid, bottom]);
+    return section("discovery", [secHead("discovery", d.title, d.intro), top, figs, build, mid, bottom]);
   }
 
   function resume() {
