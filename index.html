@@ -317,6 +317,27 @@ article:hover .media img.contain { transform: none; }
 @media (max-width: 900px) { .d-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .d-top, .d-split, .d-two { grid-template-columns: 1fr; } .d-video { position: static; } }
 
+/* discovery: presentation scale */
+#discovery > .wrap { max-width: 1200px; padding-block: 96px; gap: 48px; }
+.d-head { display: grid; gap: var(--s3); max-width: 900px; }
+.d-kicker { font-size: var(--fs-sm); font-weight: var(--w-bold); color: var(--accent); }
+.d-title { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; }
+.d-intro { font-size: var(--fs-lg); color: var(--muted); line-height: 1.5; }
+.d-lead { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
+#discovery .d-video { position: sticky; top: 84px; }
+#discovery .d-video video { aspect-ratio: auto; width: 100%; max-height: 78vh; object-fit: contain; background: #000; }
+@media (max-width: 900px) { .d-lead { grid-template-columns: 1fr; } #discovery .d-video { position: static; } #discovery .d-video video { max-height: 70vh; } }
+#discovery .d-h { font-size: var(--fs-xl); }
+#discovery .d-block p, #discovery .d-list { font-size: var(--fs-md); line-height: 1.65; }
+#discovery .d-block { gap: var(--s4); }
+#discovery .d-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); }
+#discovery .d-figs .d-open { aspect-ratio: 16 / 10; padding: var(--s4); }
+#discovery .d-build { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#discovery .d-build .d-open { aspect-ratio: auto; height: 320px; }
+#discovery .d-fig figcaption, #discovery .d-video figcaption { font-size: var(--fs-sm); }
+#discovery .d-two, #discovery .d-split { gap: 48px; }
+@media (max-width: 900px) { #discovery .d-build { grid-template-columns: 1fr; } #discovery .d-figs { grid-template-columns: 1fr; } #discovery > .wrap { padding-block: 64px; gap: 36px; } }
+
 /* resume */
 .resume { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); justify-items: start; }
 .resume > .resume-page { width: 100%; max-width: 800px; }
@@ -977,7 +998,8 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       t("h1", "headline"),
       t("p", "intro", "intro"),
       h("div", { "class": "hero-actions" }, [
-        h("a", { "class": "btn primary", href: "#projects", text: "See projects" }),
+        state.discovery ? h("a", { "class": "btn primary", href: "#discovery", text: "Discovery Project" }) : null,
+        h("a", { "class": "btn" + (state.discovery ? "" : " primary"), href: "#projects", text: "See projects" }),
         state.resume && state.resume.pdf ? h("a", { "class": "btn", href: "#resume", text: "Resume" }) : null,
         h("a", { "class": "btn", href: "#contact", text: "Contact me" })
       ])
@@ -1326,12 +1348,13 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     ]);
     var v = video.querySelector("video"); v.muted = true;
     var secs = d.sections;
-    var top = h("div", { "class": "d-top" }, [h("div", { "class": "d-col" }, [block(secs[0]), block(secs[1])]), video]);
+    var head = h("div", { "class": "d-head" }, [h("div", { "class": "d-kicker", text: "ECE 1100 Discovery Project" }), h("h2", { id: "discovery-title", "class": "d-title", text: d.title }), h("p", { "class": "d-intro", text: d.intro })]);
+    var top = h("div", { "class": "d-lead" }, [video, h("div", { "class": "d-col" }, [block(secs[0]), block(secs[1])])]);
     var figs = h("div", { "class": "d-figs" }, d.figures.map(function (f) { return fig(f); }));
     var build = (d.buildFigures || []).length ? h("div", { "class": "d-figs d-build" }, d.buildFigures.map(function (f) { return fig(f, f.cls); })) : null;
     var mid = h("div", { "class": "d-split" }, [h("div", { "class": "d-col" }, [block(secs[2])]), fig(d.boardPhoto, "d-board")]);
     var bottom = h("div", { "class": "d-two" }, [block(secs[3]), block(secs[4])]);
-    return section("discovery", [secHead("discovery", d.title, d.intro), top, figs, build, mid, bottom]);
+    return section("discovery", [head, top, figs, build, mid, bottom]);
   }
 
   function resume() {
