@@ -294,6 +294,27 @@ article:hover .media img.contain { transform: none; }
 .kv { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); font-size: var(--fs-sm); color: var(--muted); }
 @media (max-width: 720px) { .edu { grid-template-columns: 1fr; gap: var(--s5); } }
 
+/* discovery feature */
+#discovery { background: var(--tint); }
+.d-top, .d-split, .d-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
+.d-col { display: grid; gap: var(--s5); min-width: 0; }
+.d-block { display: grid; gap: var(--s3); min-width: 0; max-width: 65ch; }
+.d-block p, .d-list { font-size: var(--fs-sm); }
+.d-h { font-size: var(--fs-lg); }
+.d-list { padding-left: 1.1em; display: grid; gap: var(--s1); margin: 0; }
+.d-list li::marker { color: var(--accent); }
+.d-video { margin: 0; display: grid; gap: var(--s2); position: sticky; top: 76px; }
+.d-video video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #000; border: 1px solid var(--line); display: block; }
+.d-video figcaption, .d-fig figcaption { font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; }
+.d-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+.d-fig { margin: 0; display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+.d-open { display: block; width: 100%; aspect-ratio: 4 / 3; padding: var(--s2); border: 1px solid var(--line); background: #ffffff; cursor: zoom-in; }
+.d-open img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.d-board .d-open { padding: 0; }
+.d-board .d-open img { object-fit: cover; }
+@media (max-width: 900px) { .d-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .d-top, .d-split, .d-two { grid-template-columns: 1fr; } .d-video { position: static; } }
+
 /* resume */
 .resume { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); justify-items: start; }
 .resume > .resume-page { width: 100%; max-width: 800px; }
@@ -463,7 +484,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     },
     {
       "title": "RTML Safety Light PCB",
-      "org": "HyTech Racing, Low Voltage team",
+      "org": "HyTech Racing, Low Voltage team · ECE 1100 Discovery Project",
       "status": "past",
       "category": "PCB Design",
       "period": "Fall 2026",
@@ -571,7 +592,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     },
     {
       "title": "Smart LED Strip Controller",
-      "org": "ECE 1100 Discovery Project",
+      "org": "Personal project",
       "status": "current",
       "category": "Embedded",
       "period": "Oct 2026 – Present",
@@ -726,6 +747,78 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       ]
     }
   ],
+  "discovery": {
+    "title": "Discovery Project: Safety Light Keychain PCB",
+    "intro": "My ECE 1100 Discovery Project: a USB-C powered circuit board that blinks six LEDs with a 555 timer. I took it from schematic to a working board I soldered by hand.",
+    "video": {
+      "src": "videos/safety-light-blinking.mp4",
+      "poster": "images/safety-light-poster.jpg",
+      "caption": "The finished board blinking on USB-C power. Video taken by me."
+    },
+    "sections": [
+      {
+        "heading": "The Idea",
+        "paragraphs": [
+          "For my Discovery Project, I wanted to go through the full process of building a circuit board: schematic, layout, ordering, soldering, and testing. HyTech Racing's Low Voltage team gives new members a training project that fit that goal exactly. It is a keychain-sized version of the safety light on our electric race car, powered by a USB-C cable, with a 555 timer that blinks a set of red LEDs.",
+          "I chose it because it is small enough to finish in one semester, but it still uses the same tools and design rules the team uses for boards on the real car."
+        ]
+      },
+      {
+        "heading": "The Process",
+        "paragraphs": [
+          "I started by learning how the 555 timer works. Inside the chip, two comparators watch the voltage on a timing capacitor and set or reset a flip-flop, which switches the output on and off. In astable mode, the capacitor charges through R1 and R2 and discharges through R2, so those values set the blink rate. I chose R1 = 30 kΩ, R2 = 220 kΩ, and C = 1 µF, which gives about 3.06 Hz at a 53% duty cycle.",
+          "Next, I drew the schematic in Altium Designer. The team library did not have this part, so I built my own LM555 schematic symbol and PCB footprint from the datasheet, following HyTech's style guide. The footprint had to match the datasheet's land pattern dimensions exactly, or the chip would not sit on its pads. For power, I used a USB-C connector with a 5.1 kΩ resistor on each CC pin, which tells the charger the board needs 5 V. The 555 output drives six LEDs in parallel through a 56 Ω resistor. After layout, I ordered the board and soldered every part by hand."
+        ]
+      },
+      {
+        "heading": "Successes and Failures",
+        "paragraphs": [
+          "Two steps gave me the most trouble. The first was passing Altium's design rule check. It flags any trace that sits too close to another trace or pad, and on a board this small I had to reroute traces several times to meet the clearance rules.",
+          "The second was soldering the USB-C connector. Its pins are very close together, and my first attempts left a lot of solder bridges between them. A bridge shorts two pins together, so the board could not work until I cleared every one. It took several rounds of rework, but the board now powers on and blinks as designed. I checked the output on an oscilloscope to confirm the frequency and duty cycle matched my calculations."
+        ]
+      },
+      {
+        "heading": "ECE Skills Gained",
+        "list": [
+          "Schematic capture and PCB layout in Altium Designer",
+          "Building custom symbols and footprints from a datasheet",
+          "Meeting design rules for trace clearance",
+          "Analyzing a 555 timer circuit and choosing RC values",
+          "Designing a USB-C power input",
+          "Fine-pitch hand soldering and rework",
+          "Verifying a circuit with an oscilloscope"
+        ]
+      },
+      {
+        "heading": "Final Thoughts",
+        "paragraphs": [
+          "This project showed me what it takes to move a design from a screen to a board I can hold, and how small mistakes in layout or soldering decide whether a board works at all. It made me more interested in the Electronic Devices thread and in board-level design. Next, I want to use these skills on boards that go on the HyTech car itself."
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "src": "images/555-block-diagram.png",
+        "caption": "Inside the 555 timer: comparators, flip-flop, and output stage. Image: Texas Instruments LM555 datasheet."
+      },
+      {
+        "src": "images/555-land-pattern.png",
+        "caption": "Datasheet land pattern I matched when building the footprint. Image: Texas Instruments LM555 datasheet."
+      },
+      {
+        "src": "images/sch-555.png",
+        "caption": "My 555 timer schematic in Altium."
+      },
+      {
+        "src": "images/sch-usbc.png",
+        "caption": "My USB-C power schematic in Altium."
+      }
+    ],
+    "boardPhoto": {
+      "src": "images/rtml-board.jpg",
+      "caption": "Reworking the solder joints on the board."
+    }
+  },
   "education": {
     "school": "Georgia Institute of Technology",
     "degree": "B.S. Electrical Engineering",
@@ -781,7 +874,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
   var downloadsApi = null;
   var expanded = {};
   var FILES = {"aa85210b6e969b6fd03f4b110d386ce3": "images/portrait.jpg", "3644aee850bd930a1b3caadc34bbdda6": "images/gt-logo.png", "c6929e6344535b20cfaa4a12874fd2c1": "images/rtml-board.jpg", "c5174d2bdb28626945442d337a26d4c5": "images/chip-penny.jpg", "f70ece8f13a20c406f8671e05b6c2c86": "images/robot-electronics.jpg", "29967f2155f888bf8f834f36624c91b9": "images/robot-bellypan.jpg", "bfa0459beabe09076f5fc83a932a6012": "images/sch-555.png", "e2cd42787fecb00c507e7d37e3b90e0a": "images/sch-usbc.png", "69c946e2ed2f55f6686fd760dc7180ea": "images/chip-traces.jpg", "9a05bd95b8a52f62b10feeda04f15bfb": "images/chargecart-diagram.png", "a34fe33ff6b807e3076d71a71a483e20": "images/lib-cmc-symbol.png", "a931c40ce2e1ef5e8c8509fa4c3bf0ee": "images/lib-cmc-footprint.png", "6dad20e05fe0c681ffc5dbe450ddff3c": "images/lib-mcu-symbol.png", "f6b4c460a0c5b92e323d8bd900a465a2": "images/lib-mcu-footprint.png", "240a33b48907fb195444edbf0196b211": "images/resume-preview.jpg", "36c41c6f5cefb5335d180d8c5a5e544a": "Vinisha_Sisodia_Resume.pdf"};
-  function blobUrl(id) { return FILES[id] || ("/_blob/" + id); }
+  function blobUrl(id) { return FILES[id] || (/[\/.]/.test(id) ? id : "/_blob/" + id); }
   var filter = "All";
 
   /* ---------- path helpers ---------- */
@@ -851,7 +944,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
 
   /* ---------- sections ---------- */
   function nav() {
-    var links = [["about", "About"], ["skills", "Skills"], ["projects", "Projects"], ["experience", "Experience"], ["leadership", "Leadership"], ["volunteering", "Volunteering"], ["resume", "Resume"], ["contact", "Contact"]];
+    var links = [["about", "About"], ["skills", "Skills"], ["discovery", "Discovery"], ["projects", "Projects"], ["experience", "Experience"], ["leadership", "Leadership"], ["volunteering", "Volunteering"], ["resume", "Resume"], ["contact", "Contact"]];
     var list = h("nav", { "class": "nav-links", id: "nav-links", "aria-label": "Sections" });
     var menu = h("button", { "class": "btn small menu-btn", type: "button", "aria-expanded": "false", "aria-controls": "nav-links", text: "Menu" });
     function close() { list.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); menu.textContent = "Menu"; }
@@ -1194,6 +1287,36 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     return h("div", { "class": "edu-block", id: "education" }, [h("h3", { "class": "about-heading", text: "Education" }), h("div", { "class": "edu" }, [main, orgs])]);
   }
 
+  /* Discovery Project Feature: video, story sections, figures */
+  function discovery() {
+    var d = state.discovery;
+    if (!d) return null;
+    function fig(f, cls) {
+      var pic = h("img", { src: blobUrl(f.src), alt: f.caption || "", loading: "lazy" });
+      return h("figure", { "class": "d-fig" + (cls ? " " + cls : "") }, [
+        h("button", { "class": "d-open", type: "button", "aria-label": "View larger: " + (f.caption || ""), onclick: function () { openViewer(f.src, f.caption); } }, [pic]),
+        f.caption ? h("figcaption", { text: f.caption }) : null
+      ]);
+    }
+    function block(sec) {
+      var kids = [h("h3", { "class": "d-h", text: sec.heading })];
+      (sec.paragraphs || []).forEach(function (t) { kids.push(h("p", { text: t })); });
+      if (sec.list) { var ul = h("ul", { "class": "d-list" }); sec.list.forEach(function (t) { ul.appendChild(h("li", { text: t })); }); kids.push(ul); }
+      return h("div", { "class": "d-block" }, kids);
+    }
+    var video = h("figure", { "class": "d-video" }, [
+      h("video", { src: d.video.src, poster: d.video.poster, controls: "", muted: "", loop: "", playsinline: "", preload: "metadata", "aria-label": d.video.caption }),
+      h("figcaption", { text: d.video.caption })
+    ]);
+    var v = video.querySelector("video"); v.muted = true;
+    var secs = d.sections;
+    var top = h("div", { "class": "d-top" }, [h("div", { "class": "d-col" }, [block(secs[0]), block(secs[1])]), video]);
+    var figs = h("div", { "class": "d-figs" }, d.figures.map(function (f) { return fig(f); }));
+    var mid = h("div", { "class": "d-split" }, [h("div", { "class": "d-col" }, [block(secs[2])]), fig(d.boardPhoto, "d-board")]);
+    var bottom = h("div", { "class": "d-two" }, [block(secs[3]), block(secs[4])]);
+    return section("discovery", [secHead("discovery", d.title, d.intro), top, figs, mid, bottom]);
+  }
+
   function resume() {
     var r = state.resume;
     if (!r || (!r.pdf && !editing)) return null;
@@ -1356,7 +1479,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     app.innerHTML = "";
     document.body.classList.toggle("editing", editing);
     [nav(), h("main", { id: "main" }, [
-      hero(), about(), skills(), projects(),
+      hero(), about(), skills(), discovery(), projects(),
       timeline("experience", "Experience", "experience", { role: "Role", org: "Company", period: "2027", desc: "", points: ["What you did and the result."] }),
       timeline("leadership", "Leadership", "leadership", { role: "Role", org: "Organization", period: "2027", desc: "", points: ["What you led and the result."] }),
       (state.volunteering && (state.volunteering.length || editing)) ? timeline("volunteering", "Volunteering", "volunteering", { role: "Role", org: "Organization", period: "2027", desc: "", points: ["What you did and the impact."] }) : null,
