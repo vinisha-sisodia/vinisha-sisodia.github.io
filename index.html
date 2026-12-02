@@ -338,6 +338,11 @@ article:hover .media img.contain { transform: none; }
 #discovery .d-two, #discovery .d-split { gap: 48px; }
 @media (max-width: 900px) { #discovery .d-build { grid-template-columns: 1fr; } #discovery .d-figs { grid-template-columns: 1fr; } #discovery > .wrap { padding-block: 64px; gap: 36px; } }
 
+.d-final { display: grid; gap: var(--s4); }
+#discovery .d-final-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#discovery .d-final-grid .d-open { aspect-ratio: 1 / 1; padding: var(--s3); }
+@media (max-width: 900px) { #discovery .d-final-grid { grid-template-columns: 1fr; } }
+
 /* resume */
 .resume { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); justify-items: start; }
 .resume > .resume-page { width: 100%; max-width: 800px; }
@@ -854,6 +859,21 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
         "src": "images/stencil-boards.jpg",
         "caption": "Bare boards from the fab and the solder paste stencil used for assembly."
       }
+    ],
+    "finalHeading": "Final Design",
+    "finalFigures": [
+      {
+        "src": "images/final-layout.png",
+        "caption": "Final routed layout in Altium. Red traces are on the top layer and blue traces are on the bottom layer."
+      },
+      {
+        "src": "images/final-3d-front.png",
+        "caption": "3D view of the LED side, with six LEDs."
+      },
+      {
+        "src": "images/final-3d-back.png",
+        "caption": "3D view of the back, with the USB-C connector, 555 timer (U1), and resistors."
+      }
     ]
   },
   "education": {
@@ -1350,10 +1370,11 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     var head = h("div", { "class": "d-head" }, [h("div", { "class": "d-kicker", text: "ECE 1100 Discovery Project" }), h("h2", { id: "discovery-title", "class": "d-title", text: d.title }), h("p", { "class": "d-intro", text: d.intro })]);
     var top = h("div", { "class": "d-lead" }, [video, h("div", { "class": "d-col" }, [block(secs[0]), block(secs[1])])]);
     var figs = h("div", { "class": "d-figs" }, d.figures.map(function (f) { return fig(f); }));
+    var final = (d.finalFigures || []).length ? h("div", { "class": "d-final" }, [h("h3", { "class": "d-h", text: d.finalHeading || "Final Design" }), h("div", { "class": "d-figs d-final-grid" }, d.finalFigures.map(function (f) { return fig(f); }))]) : null;
     var build = (d.buildFigures || []).length ? h("div", { "class": "d-figs d-build" }, d.buildFigures.map(function (f) { return fig(f, f.cls); })) : null;
     var mid = h("div", { "class": "d-split" }, [h("div", { "class": "d-col" }, [block(secs[2])]), fig(d.boardPhoto, "d-board")]);
     var bottom = h("div", { "class": "d-two" }, [block(secs[3]), block(secs[4])]);
-    return section("discovery", [head, top, figs, build, mid, bottom]);
+    return section("discovery", [head, top, figs, build, final, mid, bottom]);
   }
 
   function resume() {
