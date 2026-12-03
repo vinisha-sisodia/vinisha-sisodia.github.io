@@ -294,59 +294,6 @@ article:hover .media img.contain { transform: none; }
 .kv { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); font-size: var(--fs-sm); color: var(--muted); }
 @media (max-width: 720px) { .edu { grid-template-columns: 1fr; gap: var(--s5); } }
 
-/* discovery feature */
-#discovery { background: var(--tint); }
-.d-top, .d-split, .d-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
-.d-col { display: grid; gap: var(--s5); min-width: 0; }
-.d-block { display: grid; gap: var(--s3); min-width: 0; max-width: 65ch; }
-.d-block p, .d-list { font-size: var(--fs-sm); }
-.d-h { font-size: var(--fs-lg); }
-.d-list { padding-left: 1.1em; display: grid; gap: var(--s1); margin: 0; }
-.d-list li::marker { color: var(--accent); }
-.d-video { margin: 0; display: grid; gap: var(--s2); position: sticky; top: 76px; }
-.d-video video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #000; border: 1px solid var(--line); display: block; }
-.d-video figcaption, .d-fig figcaption { font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; }
-.d-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
-.d-fig { margin: 0; display: grid; gap: var(--s2); align-content: start; min-width: 0; }
-.d-open { display: block; width: 100%; aspect-ratio: 4 / 3; padding: var(--s2); border: 1px solid var(--line); background: #ffffff; cursor: zoom-in; }
-.d-open img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.d-board .d-open { padding: 0; }
-.d-board .d-open img { object-fit: cover; }
-.d-build { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 0.7fr); }
-.d-build .d-open { aspect-ratio: auto; height: 220px; }
-@media (max-width: 900px) { .d-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .d-top, .d-split, .d-two { grid-template-columns: 1fr; } .d-video { position: static; } }
-
-/* discovery: presentation scale */
-#discovery > .wrap { max-width: 1200px; padding-block: 96px; gap: 48px; }
-.d-head { display: grid; gap: var(--s3); max-width: 900px; }
-.d-kicker { font-size: var(--fs-sm); font-weight: var(--w-bold); color: var(--accent); }
-.d-title { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; }
-.d-intro { font-size: var(--fs-lg); color: var(--muted); line-height: 1.5; }
-.d-lead { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
-#discovery .d-video { position: sticky; top: 84px; }
-#discovery .d-video video { aspect-ratio: auto; width: 100%; max-height: 78vh; object-fit: contain; background: #000; }
-@media (max-width: 900px) { .d-lead { grid-template-columns: 1fr; } #discovery .d-video { position: static; } #discovery .d-video video { max-height: 70vh; } }
-#discovery .d-h { font-size: var(--fs-xl); }
-#discovery .d-block p, #discovery .d-list { font-size: var(--fs-md); line-height: 1.65; }
-#discovery .d-block { gap: var(--s4); }
-#discovery .d-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); }
-#discovery .d-figs .d-open { aspect-ratio: 16 / 10; padding: var(--s4); }
-#discovery .d-build { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-#discovery .d-build .d-open { aspect-ratio: auto; height: 320px; }
-#discovery .d-fig figcaption, #discovery .d-video figcaption { font-size: var(--fs-sm); }
-#discovery .d-two, #discovery .d-split { gap: 48px; }
-@media (max-width: 900px) { #discovery .d-build { grid-template-columns: 1fr; } #discovery .d-figs { grid-template-columns: 1fr; } #discovery > .wrap { padding-block: 64px; gap: 36px; } }
-
-.d-final { display: grid; gap: var(--s4); }
-#discovery .d-final-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-#discovery .d-final-grid .d-open { aspect-ratio: 1 / 1; padding: var(--s3); }
-#discovery .d-assembled { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#discovery .d-assembled .d-open { aspect-ratio: auto; height: 440px; padding: 0; background: #ffffff; }
-#discovery .d-assembled .d-open img { object-fit: contain; }
-@media (max-width: 900px) { #discovery .d-assembled .d-open { height: auto; } #discovery .d-assembled .d-open img { height: auto; } }
-@media (max-width: 900px) { #discovery .d-final-grid, #discovery .d-assembled { grid-template-columns: 1fr; } }
-
 /* resume */
 .resume { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); justify-items: start; }
 .resume > .resume-page { width: 100%; max-width: 800px; }
@@ -515,12 +462,12 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       ]
     },
     {
-      "title": "Ready to Move Light (RTML) PCB",
-      "org": "HyTech Racing, Low Voltage team · ECE 1100 Discovery Project",
+      "title": "RTML Safety Light PCB",
+      "org": "HyTech Racing, Low Voltage team",
       "status": "past",
       "category": "PCB Design",
       "period": "Fall 2026",
-      "summary": "A HyTech training project: a small version of the car's Ready to Move Light (RTML), built as a keychain board. It runs off USB-C and uses a 555 timer to blink an LED.",
+      "summary": "A HyTech training project: a small version of the car's safety light, built as a keychain board. It runs off USB-C and uses a 555 timer to blink an LED.",
       "spec": "f ≈ 3.06 Hz · 555 astable · USB-C 5 V · 6 LEDs",
       "tags": [
         "Altium schematic and PCB design",
@@ -624,7 +571,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     },
     {
       "title": "Smart LED Strip Controller",
-      "org": "Personal project",
+      "org": "ECE 1100 Discovery Project",
       "status": "current",
       "category": "Embedded",
       "period": "Oct 2026 – Present",
@@ -779,117 +726,6 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       ]
     }
   ],
-  "discovery": {
-    "title": "Discovery Project: Ready to Move Light Keychain PCB",
-    "intro": "My ECE 1100 Discovery Project: a USB-C powered PCB that blinks six LEDs using a 555 timer. I designed it in Altium, soldered it by hand, and tested it.",
-    "video": {
-      "src": "videos/safety-light-blinking.mp4",
-      "poster": "images/safety-light-poster.jpg",
-      "caption": "The finished board blinking on USB-C power. Video taken by me."
-    },
-    "sections": [
-      {
-        "heading": "The Idea",
-        "paragraphs": [
-          "When I joined HyTech Racing's Low Voltage team, every new member had to design a small training board. Ours was a keychain version of the Ready to Move Light (RTML) on the race car. It plugs into USB-C and uses a 555 timer to blink red LEDs.",
-          "I used this board for my Discovery Project because I had never designed a PCB before. I wanted to learn the whole process, from the schematic to a board that actually works. It was also small enough to finish in one semester."
-        ]
-      },
-      {
-        "heading": "The Process",
-        "paragraphs": [
-          "First I had to understand how a 555 timer works. The chip has two comparators that watch the voltage on a capacitor. When the voltage gets high or low enough, they flip a switch inside the chip that turns the output on or off. The capacitor charges through R1 and R2 and discharges through R2, so those parts decide how fast the LEDs blink. I picked R1 = 30 kΩ, R2 = 220 kΩ, and C = 1 µF. I calculated about 3.06 Hz with a 53% duty cycle.",
-          "Then I made the schematic in Altium Designer. The team library did not have the LM555, so I made the symbol and footprint myself using the datasheet and the HyTech style guide. The pads on the footprint had to match the datasheet's land pattern, or the chip would not solder down right. Power comes from a USB-C port. Each CC pin has a 5.1 kΩ resistor so the charger knows to send 5 V. The 555 output runs six LEDs through a 56 Ω resistor. After the layout was done, we ordered the boards and I soldered everything by hand."
-        ]
-      },
-      {
-        "heading": "Successes and Failures",
-        "paragraphs": [
-          "The design rule check in Altium was harder than I expected. It flags traces that are too close to each other or to pads, and since the board is so small, I kept running into clearance errors. I had to reroute traces several times before it passed.",
-          "Soldering the USB-C port was the hardest part. The pins are really close together, and at first I had solder bridges all over them. A bridge connects two pins that should not touch, so the board would not work until I fixed every one. It took a lot of rework, but eventually the board powered on and the LEDs blinked. I checked it on an oscilloscope, and the frequency and duty cycle matched what I calculated."
-        ]
-      },
-      {
-        "heading": "ECE Skills Gained",
-        "list": [
-          "Schematic capture and PCB layout in Altium Designer",
-          "Building custom symbols and footprints from a datasheet",
-          "Meeting design rules for trace clearance",
-          "Analyzing a 555 timer circuit and choosing RC values",
-          "Designing a USB-C power input",
-          "Fine-pitch hand soldering and rework",
-          "Verifying a circuit with an oscilloscope"
-        ]
-      },
-      {
-        "heading": "Final Thoughts",
-        "paragraphs": [
-          "Before this project, I had only seen finished boards. Now I have taken one from a datasheet to a working part. I also learned how easy it is for one small layout or soldering mistake to stop a board from working. This project made me more interested in the Electronic Devices thread and in PCB design. Next, I want to work on boards that go on the HyTech car."
-        ]
-      }
-    ],
-    "figures": [
-      {
-        "src": "images/555-block-diagram.png",
-        "caption": "Inside the 555 timer: comparators, flip-flop, and output stage. Image: Texas Instruments LM555 datasheet."
-      },
-      {
-        "src": "images/555-land-pattern.png",
-        "caption": "Datasheet land pattern I matched when building the footprint. Image: Texas Instruments LM555 datasheet."
-      },
-      {
-        "src": "images/sch-555.png",
-        "caption": "My 555 timer schematic in Altium."
-      },
-      {
-        "src": "images/sch-usbc.png",
-        "caption": "My USB-C power schematic in Altium."
-      }
-    ],
-    "boardPhoto": {
-      "src": "images/rtml-board.jpg",
-      "caption": "Reworking the solder joints on the board."
-    },
-    "buildFigures": [
-      {
-        "src": "images/layout-start.jpg",
-        "caption": "Starting the layout: parts placed beside the board outline, with ratsnest lines showing connections still to route."
-      },
-      {
-        "src": "images/layout-3d.jpg",
-        "caption": "The routed board in Altium's 3D view, with the USB-C connector still off the board."
-      },
-      {
-        "src": "images/stencil-boards.jpg",
-        "caption": "Bare boards from the fab and the solder paste stencil used for assembly."
-      }
-    ],
-    "finalHeading": "Final Design",
-    "finalFigures": [
-      {
-        "src": "images/final-layout.png",
-        "caption": "Final routed layout in Altium. Red traces are on the top layer and blue traces are on the bottom layer."
-      },
-      {
-        "src": "images/final-3d-front.png",
-        "caption": "3D view of the LED side, with six LEDs."
-      },
-      {
-        "src": "images/final-3d-back.png",
-        "caption": "3D view of the back, with the USB-C connector, 555 timer (U1), and resistors."
-      }
-    ],
-    "assembledFigures": [
-      {
-        "src": "images/assembled-back.jpg",
-        "caption": "Assembled back of the board: USB-C connector, 555 timer (U1), resistors, and capacitors."
-      },
-      {
-        "src": "images/assembled-leds.jpg",
-        "caption": "Assembled LED side, with all six LEDs soldered by hand."
-      }
-    ]
-  },
   "education": {
     "school": "Georgia Institute of Technology",
     "degree": "B.S. Electrical Engineering",
@@ -945,7 +781,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
   var downloadsApi = null;
   var expanded = {};
   var FILES = {"aa85210b6e969b6fd03f4b110d386ce3": "images/portrait.jpg", "3644aee850bd930a1b3caadc34bbdda6": "images/gt-logo.png", "c6929e6344535b20cfaa4a12874fd2c1": "images/rtml-board.jpg", "c5174d2bdb28626945442d337a26d4c5": "images/chip-penny.jpg", "f70ece8f13a20c406f8671e05b6c2c86": "images/robot-electronics.jpg", "29967f2155f888bf8f834f36624c91b9": "images/robot-bellypan.jpg", "bfa0459beabe09076f5fc83a932a6012": "images/sch-555.png", "e2cd42787fecb00c507e7d37e3b90e0a": "images/sch-usbc.png", "69c946e2ed2f55f6686fd760dc7180ea": "images/chip-traces.jpg", "9a05bd95b8a52f62b10feeda04f15bfb": "images/chargecart-diagram.png", "a34fe33ff6b807e3076d71a71a483e20": "images/lib-cmc-symbol.png", "a931c40ce2e1ef5e8c8509fa4c3bf0ee": "images/lib-cmc-footprint.png", "6dad20e05fe0c681ffc5dbe450ddff3c": "images/lib-mcu-symbol.png", "f6b4c460a0c5b92e323d8bd900a465a2": "images/lib-mcu-footprint.png", "240a33b48907fb195444edbf0196b211": "images/resume-preview.jpg", "36c41c6f5cefb5335d180d8c5a5e544a": "Vinisha_Sisodia_Resume.pdf"};
-  function blobUrl(id) { return FILES[id] || (/[\/.]/.test(id) ? id : "/_blob/" + id); }
+  function blobUrl(id) { return FILES[id] || ("/_blob/" + id); }
   var filter = "All";
 
   /* ---------- path helpers ---------- */
@@ -1015,7 +851,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
 
   /* ---------- sections ---------- */
   function nav() {
-    var links = [["about", "About"], ["skills", "Skills"], ["discovery", "Discovery"], ["projects", "Projects"], ["experience", "Experience"], ["leadership", "Leadership"], ["volunteering", "Volunteering"], ["resume", "Resume"], ["contact", "Contact"]];
+    var links = [["about", "About"], ["skills", "Skills"], ["projects", "Projects"], ["experience", "Experience"], ["leadership", "Leadership"], ["volunteering", "Volunteering"], ["resume", "Resume"], ["contact", "Contact"]];
     var list = h("nav", { "class": "nav-links", id: "nav-links", "aria-label": "Sections" });
     var menu = h("button", { "class": "btn small menu-btn", type: "button", "aria-expanded": "false", "aria-controls": "nav-links", text: "Menu" });
     function close() { list.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); menu.textContent = "Menu"; }
@@ -1067,7 +903,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
       var pulse = scroll.querySelector(".pulse"); if (pulse) pulse.remove();
     }
     return h("figure", { "class": "circuit circuit-fig" }, [
-      h("div", { "class": "circuit-title", text: "Inside the Ready to Move Light" }),
+      h("div", { "class": "circuit-title", text: "Inside the RTML safety light" }),
       scroll,
       h("figcaption", { text: "Simplified from my Altium schematic: the 555 charges and discharges C through R1 and R2, switching its output to blink six LEDs at about 3 Hz." })
     ]);
@@ -1358,40 +1194,6 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     return h("div", { "class": "edu-block", id: "education" }, [h("h3", { "class": "about-heading", text: "Education" }), h("div", { "class": "edu" }, [main, orgs])]);
   }
 
-  /* Discovery Project Feature: video, story sections, figures */
-  function discovery() {
-    var d = state.discovery;
-    if (!d) return null;
-    function fig(f, cls) {
-      var pic = h("img", { src: blobUrl(f.src), alt: f.caption || "", loading: "lazy" });
-      return h("figure", { "class": "d-fig" + (cls ? " " + cls : "") }, [
-        h("button", { "class": "d-open", type: "button", "aria-label": "View larger: " + (f.caption || ""), onclick: function () { openViewer(f.src, f.caption); } }, [pic]),
-        f.caption ? h("figcaption", { text: f.caption }) : null
-      ]);
-    }
-    function block(sec) {
-      var kids = [h("h3", { "class": "d-h", text: sec.heading })];
-      (sec.paragraphs || []).forEach(function (t) { kids.push(h("p", { text: t })); });
-      if (sec.list) { var ul = h("ul", { "class": "d-list" }); sec.list.forEach(function (t) { ul.appendChild(h("li", { text: t })); }); kids.push(ul); }
-      return h("div", { "class": "d-block" }, kids);
-    }
-    var video = h("figure", { "class": "d-video" }, [
-      h("video", { src: d.video.src, poster: d.video.poster, controls: "", muted: "", loop: "", playsinline: "", preload: "metadata", "aria-label": d.video.caption }),
-      h("figcaption", { text: d.video.caption })
-    ]);
-    var v = video.querySelector("video"); v.muted = true;
-    var secs = d.sections;
-    var head = h("div", { "class": "d-head" }, [h("h2", { id: "discovery-title", "class": "d-title", text: d.title })]);
-    var top = h("div", { "class": "d-lead" }, [video, h("div", { "class": "d-col" }, [block(secs[0]), block(secs[1])])]);
-    var figs = h("div", { "class": "d-figs" }, d.figures.map(function (f) { return fig(f); }));
-    var final = (d.finalFigures || []).length ? h("div", { "class": "d-final" }, [h("h3", { "class": "d-h", text: d.finalHeading || "Final Design" }), h("div", { "class": "d-figs d-final-grid" }, d.finalFigures.map(function (f) { return fig(f); })),
-      (d.assembledFigures || []).length ? h("div", { "class": "d-figs d-assembled" }, d.assembledFigures.map(function (f) { return fig(f, "d-photo"); })) : null]) : null;
-    var build = (d.buildFigures || []).length ? h("div", { "class": "d-figs d-build" }, d.buildFigures.map(function (f) { return fig(f, f.cls); })) : null;
-    var mid = h("div", { "class": "d-split" }, [h("div", { "class": "d-col" }, [block(secs[2])]), fig(d.boardPhoto, "d-board")]);
-    var bottom = h("div", { "class": "d-two" }, [block(secs[3]), block(secs[4])]);
-    return section("discovery", [head, top, figs, build, final, mid, bottom]);
-  }
-
   function resume() {
     var r = state.resume;
     if (!r || (!r.pdf && !editing)) return null;
@@ -1554,7 +1356,7 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
     app.innerHTML = "";
     document.body.classList.toggle("editing", editing);
     [nav(), h("main", { id: "main" }, [
-      hero(), about(), skills(), discovery(), projects(),
+      hero(), about(), skills(), projects(),
       timeline("experience", "Experience", "experience", { role: "Role", org: "Company", period: "2027", desc: "", points: ["What you did and the result."] }),
       timeline("leadership", "Leadership", "leadership", { role: "Role", org: "Organization", period: "2027", desc: "", points: ["What you led and the result."] }),
       (state.volunteering && (state.volunteering.length || editing)) ? timeline("volunteering", "Volunteering", "volunteering", { role: "Role", org: "Organization", period: "2027", desc: "", points: ["What you did and the impact."] }) : null,
