@@ -568,28 +568,6 @@ body.editing [data-path]:focus, body.editing [data-csv]:focus { outline: 2px sol
           "fit": "contain"
         }
       ]
-    },
-    {
-      "title": "Smart LED Strip Controller",
-      "org": "ECE 1100 Discovery Project",
-      "status": "current",
-      "category": "Embedded",
-      "period": "Oct 2026 – Present",
-      "summary": "Reverse-engineering the stock controller of a GE Cync 16 ft RGB strip, then replacing it with an ESP32 controller. MOSFET drivers handle PWM for each channel, and firmware sets color, brightness, and effects from a rotary encoder, buttons, or Wi-Fi.",
-      "spec": "ESP32 · PWM MOSFET drivers · 16 ft RGB",
-      "tags": [
-        "Reverse engineering",
-        "PWM and MOSFET drivers",
-        "ESP32 firmware in C++"
-      ],
-      "images": [],
-      "points": [
-        "Problem: the stock controller couldn't connect to campus Wi-Fi, so the strip couldn't be controlled.",
-        "Reverse engineering: I identified the parts on the stock controller, traced its signals, and used a multimeter to measure the drive voltage, channel count, and signal type.",
-        "Drivers: each color channel gets its own MOSFET, switched with PWM from the ESP32 to set brightness and mix colors.",
-        "Controls: a rotary encoder and buttons for control at the strip, plus Wi-Fi control through the ESP32.",
-        "Firmware: written in C++, handling color, brightness, and lighting effects."
-      ]
     }
   ],
   "experience": [
